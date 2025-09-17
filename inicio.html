@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memórias Póstumas de Brás Cubas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background: #111;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      position: relative;
+    }
+
+    .section2 {
+      min-height: 100vh;
+      background-color: black;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px;
+      position: relative;
+    }
+
+    /* INTRODUÇÃO E FRASE FINAL */
+    .impacto {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 50px;
+      display: flex;
+      width: 80%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+   .impactofinal {
+      font-size: 3.5rem;
+      font-weight: bold;
+      margin-bottom: 50px;
+      display: flex;
+      width: 85%;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .letra {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(-50px);
+      transition: all 0.5s ease;
+      margin-right: 0.4%;
+    }
+
+    .letra.mostrar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* CAPÍTULOS */
+    #titulo-cap2, #titulo-cap3, #titulo-cap4 {
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    .frase {
+      font-size: 1.8rem;
+      margin: 15px 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .frase.mostrar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* VÍDEO CAP 2 */
+    #video-final {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      border-radius: 10px;
+    }
+
+    #video-final.mostrar {
+      opacity: 0.35;
+    }
+
+    /* CAPÍTULO 3 – CARDS */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: #222;
+      width: 220px;
+      height: 320px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .card:hover { transform: scale(1.05); }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      width: 100%;
+      color: #fff;
+      padding: 10px;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+    }
+
+    .card:hover .overlay { opacity: 1; }
+
+    .typewriter {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      min-height: 24px;
+      white-space: pre;
+      color: red;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: #fff;
+      margin-left: 2px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%,50%{opacity:1;}
+      51%,100%{opacity:0;}
+    }
+
+    /* ÚLTIMA TELA */
+    #ultima-tela {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    #cortina-esq, #cortina-dir {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: #111;
+      transition: all 1s ease;
+      z-index: 5;
+    }
+
+    #cortina-esq { left: 0; }
+    #cortina-dir { right: 0; }
+
+    #texto-centro {
+      position: absolute;
+      font-size: 3rem;
+      margin-top: 10%;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 10;
+      color: #111;
+    }
+
+    .palavra-destaque {
+  background: linear-gradient(270deg, #ff0000, #ff5555, #aa0000, #ff0000);
+  background-size: 600% 600%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradientAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- INTRODUÇÃO -->
+  <section>
+    <div class="impacto" id="impacto-texto"></div>
+  </section>
+
+  <!-- CAPÍTULO 2 -->
+  <section class="section2">
+    <h2 id="titulo-cap2"></h2>
+    <div id="frases-cap2"></div>
+    <video id="video-final" src="VIDEO.mp4"></video>
+  </section>
+
+  <!-- CAPÍTULO 3 -->
+  <section>
+    <h2 id="titulo-cap3"></h2>
+    <div class="cards">
+      <div class="card">
+        <img src="mulher.jpg" alt="Virgília">
+        <div class="overlay">
+            <h2>Virgilia</h2>
+          <p>"Será que eu fui o melhor? Nada faz mais sentido."</p>
+          <div class="typewriter" data-text="Era amor?"></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="lobo neves.jpg" alt="Lobo Neves">
+        <div class="overlay">
+            <h2>Lobo Neves</h2>
+          <p>"Entre orgulho e silêncio, perdi tudo."</p>
+          <div class="typewriter" data-text="Ou era ilusão?"></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="marcela.jpg" alt="Marcela">
+        <div class="overlay">
+            <h2>Marcela</h2>
+          <p>"Amou-me por quinze meses e onze contos de réis."</p>
+          <div class="typewriter" data-text="Foi amor verdadeiro?"></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="barbudo.jpg" alt="Quincas Borba">
+        <div class="overlay">
+            <h2>Quincas Borba</h2>
+          <p>"Filósofo excêntrico e amigo singular."</p>
+          <div class="typewriter" data-text="Ele entendia a vida?"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULO 4 -->
+  <section>
+    <h2 id="titulo-cap4"></h2>
+    <div id="frases-cap4"></div>
+  </section>
+
+  <!-- FRASE FINAL -->
+  <section id="ultima-tela">
+    <div class="impacto" id="impacto-final"></div>
+    <div id="cortina-esq"></div>
+    <div id="cortina-dir"></div>
+    <div id="texto-centro">diferente de mim</div>
+  </section>
+
+<script>
+  /* ===== INTRODUÇÃO ===== */
+  const fraseIntro = "Ao   verme   que   primeiro  roeu  as  frias  carnes  do  meu  cadáver,  dedico  estas  memórias.";
+  const containerIntro = document.getElementById("impacto-texto");
+  fraseIntro.split("").forEach((char, index)=>{
+    const span=document.createElement("span");
+    span.textContent=char;
+    span.classList.add("letra");
+    containerIntro.appendChild(span);
+    setTimeout(()=>{ span.classList.add("mostrar"); },100*index);
+  });
+
+  /* ===== CAPÍTULO 2 ===== */
+  const tituloCap2="Capítulo II – Dívidas";
+  const tituloEl2=document.getElementById("titulo-cap2");
+  let i2=0;
+  function typeTitulo2(){
+    if(i2<tituloCap2.length){
+      tituloEl2.textContent+=tituloCap2.charAt(i2);
+      i2++;
+      setTimeout(typeTitulo2,100);
+    } else { mostrarFrasesCap2(); }
+  }
+  const frasesCap2=[
+  'Devia ao <span class="palavra-destaque">amor</span>, que me fugiu entre braços alheios.',
+  'Devia à <span class="palavra-destaque">política</span>, que nunca me abraçou.',
+  'Devia à <span class="palavra-destaque">glória</span>, que não passou de ambição vazia.',
+  'Devia à <span class="palavra-destaque">vida</span>, que não soube viver.'
+  ];
+  
+  const frasesContainer2=document.getElementById("frases-cap2");
+  const videoEl=document.getElementById("video-final");
+  frasesCap2.forEach(texto=>{
+    const p=document.createElement("p");
+    p.innerHTML = texto; 
+      p.classList.add("frase");
+    frasesContainer2.appendChild(p);
+  });
+  function mostrarFrasesCap2(){
+    const elementos=document.querySelectorAll("#frases-cap2 .frase");
+    elementos.forEach((el,idx)=>{
+      setTimeout(()=>{
+        el.classList.add("mostrar");
+        if(idx===elementos.length-1){
+          setTimeout(()=>{ videoEl.classList.add("mostrar"); videoEl.play(); },1500);
+        }
+      }, idx*1500);
+    });
+  }
+
+  /* ===== CAPÍTULO 3 ===== */
+  const tituloCap3="Capítulo III – Personagens";
+  const tituloEl3=document.getElementById("titulo-cap3");
+  let i3=0;
+  function typeTitulo3(){
+    if(i3<tituloCap3.length){
+      tituloEl3.textContent+=tituloCap3.charAt(i3);
+      i3++;
+      setTimeout(typeTitulo3,100);
+    } else { initTypewriters(); }
+  }
+  function initTypewriters(){
+    const typewriters=document.querySelectorAll(".typewriter");
+    typewriters.forEach(el=>{
+      const text=el.dataset.text;
+      let charIndex=0,deleting=false;
+      function loop(){
+        if(!deleting){
+          el.textContent=text.substring(0,charIndex+1);
+          charIndex++;
+          if(charIndex===text.length){
+            deleting=true;
+            setTimeout(loop,1000);
+            return;
+          }
+          setTimeout(loop,100);
+        } else {
+          el.textContent=text.substring(0,charIndex-1);
+          charIndex--;
+          if(charIndex===0) deleting=false;
+          setTimeout(loop,50);
+        }
+      }
+      loop();
+    });
+  }
+
+  /* ===== CAPÍTULO 4 ===== */
+  const tituloCap4="Capítulo IV – Esqueceram-me";
+  const tituloEl4=document.getElementById("titulo-cap4");
+  let i4=0;
+  function typeTitulo4(){
+    if(i4<tituloCap4.length){
+      tituloEl4.textContent+=tituloCap4.charAt(i4);
+      i4++;
+      setTimeout(typeTitulo4,100);
+    } else { mostrarFrasesCap4(); sequenciaFinal(); }
+  }
+  const frasesCap4=[
+    "Senti-me abandonado pelo mundo, até mesmo pelos vivos.",
+    "Minha memória se apagava lentamente, sem que ninguém lembrasse de mim.",
+    "Até o amor se tornou distante, esquecido no tempo.",
+    "O silêncio era meu único companheiro."
+  ];
+  const frasesContainer4=document.getElementById("frases-cap4");
+  function mostrarFrasesCap4(){
+    frasesCap4.forEach((texto,idx)=>{
+      const p=document.createElement("p");
+      p.textContent=texto;
+      p.classList.add("frase");
+      frasesContainer4.appendChild(p);
+      setTimeout(()=>{ p.classList.add("mostrar"); }, idx*2000);
+    });
+  }
+
+  /* ===== FRASE FINAL AUTOMÁTICA ===== */
+  const impactoFinal=document.getElementById("impacto-final");
+  const fraseFinal="Por   fim   aproveitem   que   ainda   podem   despertar.";
+  function mostrarFraseFinal(){
+    fraseFinal.split("").forEach((char,index)=>{
+      const span=document.createElement("span");
+      span.textContent=char;
+      span.classList.add("letra");
+      impactoFinal.appendChild(span);
+      setTimeout(()=>{ span.classList.add("mostrar"); },100*index);
+    });
+  }
+  function sequenciaFinal(){
+    const tempoCap4=frasesCap4.length*1500;
+    setTimeout(mostrarFraseFinal, tempoCap4);
+  }
+
+  /* ===== ÚLTIMA TELA - CLIQUE ===== */
+  const ultimaTela=document.getElementById("ultima-tela");
+  const cortinaEsq=document.getElementById("cortina-esq");
+  const cortinaDir=document.getElementById("cortina-dir");
+  const textoCentro=document.getElementById("texto-centro");
+
+  ultimaTela.addEventListener("click",()=>{
+    cortinaEsq.style.width="0";
+    cortinaDir.style.width="0";
+    cortinaDir.style.left="100%";
+    cortinaEsq.style.left="0";
+    setTimeout(()=>{
+      ultimaTela.style.background="#fff";
+      ultimaTela.style.color="#111";
+      textoCentro.style.opacity="1";
+      setInterval(()=>{
+        textoCentro.style.opacity = textoCentro.style.opacity=="1"?"0.2":"1";
+      },1000);
+    },1000);
+  });
+
+  /* ===== INICIAÇÃO ===== */
+  setTimeout(typeTitulo2, fraseIntro.length*100 + 2000);
+  setTimeout(typeTitulo3, fraseIntro.length*100 + 10000);
+  setTimeout(typeTitulo4, fraseIntro.length*100 + 20000);
+</script>
+</body>
+</html>
